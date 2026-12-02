@@ -1,0 +1,28 @@
+/* Design tokens: every other stylesheet uses these variables only. */
+:root {
+  --color-bg: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-sidebar: #14213d;
+  --color-sidebar-text: #c9d3e8;
+  --color-text: #1b2333;
+  --color-muted: #6b7690;
+  --color-border: #dde2ec;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-ok: #15803d;
+  --color-ok-bg: #dcfce7;
+  --color-warn: #b45309;
+  --color-warn-bg: #fef3c7;
+  --color-error: #b91c1c;
+  --color-error-bg: #fee2e2;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(20, 33, 61, 0.08);
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: Consolas, 'Courier New', monospace;
+}

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="1100" height="700" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker>
+  </defs>
+  <rect width="1100" height="700" fill="#ffffff"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#0f172a">QueryLens architecture (as built)</text>
+  <text x="30" y="64" font-size="13" fill="#475569">Everything runs on your own computer. No AI service and no external API is used.</text>
+
+  <!-- Browser -->
+  <rect x="30" y="90" width="290" height="500" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="175" y="118" font-size="16" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Browser: React app</text>
+  <text x="175" y="138" font-size="12" fill="#334155" text-anchor="middle">http://localhost:5173 (Vite dev server)</text>
+  <g font-size="13" fill="#0f172a">
+    <rect x="50" y="156" width="250" height="26" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="175" y="174" text-anchor="middle">Dashboard · System Status</text>
+    <rect x="50" y="188" width="250" height="26" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="175" y="206" text-anchor="middle">Database Connection</text>
+    <rect x="50" y="220" width="250" height="26" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="175" y="238" text-anchor="middle">SQL Query Editor</text>
+    <rect x="50" y="252" width="250" height="26" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="175" y="270" text-anchor="middle">Query Analysis · Execution Plan</text>
+    <rect x="50" y="284" width="250" height="26" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="175" y="302" text-anchor="middle">Recommendations</text>
+    <rect x="50" y="316" width="250" height="26" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="175" y="334" text-anchor="middle">Performance Comparison</text>
+    <rect x="50" y="348" width="250" height="26" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="175" y="366" text-anchor="middle">Index Simulator</text>
+    <rect x="50" y="380" width="250" height="26" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="175" y="398" text-anchor="middle">Query History · Slow Queries</text>
+  </g>
+  <text x="175" y="438" font-size="12" fill="#334155" text-anchor="middle">Charts: Recharts · Plan diagram: React Flow</text>
+  <text x="175" y="458" font-size="12" fill="#334155" text-anchor="middle">SQL editor: CodeMirror</text>
+  <text x="175" y="490" font-size="12" fill="#334155" text-anchor="middle">Keeps only a session token and the</text>
+  <text x="175" y="506" font-size="12" fill="#334155" text-anchor="middle">editor text in this browser tab.</text>
+  <text x="175" y="522" font-size="12" fill="#334155" text-anchor="middle">The password is never kept.</text>
+
+  <!-- API -->
+  <rect x="400" y="90" width="300" height="500" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="550" y="118" font-size="16" font-weight="700" fill="#14532d" text-anchor="middle">2. Backend: FastAPI</text>
+  <text x="550" y="138" font-size="12" fill="#334155" text-anchor="middle">http://127.0.0.1:8000/api  (docs at /docs)</text>
+  <g font-size="13" fill="#0f172a">
+    <rect x="420" y="156" width="260" height="46" rx="6" fill="#ffffff" stroke="#86efac"/><text x="550" y="175" text-anchor="middle" font-weight="600">routes</text><text x="550" y="192" text-anchor="middle" font-size="12" fill="#475569">thin; turn errors into 400/401/404/409/502</text>
+    <rect x="420" y="210" width="260" height="62" rx="6" fill="#ffffff" stroke="#86efac"/><text x="550" y="229" text-anchor="middle" font-weight="600">analyzers</text><text x="550" y="246" text-anchor="middle" font-size="12" fill="#475569">SQLGlot parser · SELECT-only validator</text><text x="550" y="262" text-anchor="middle" font-size="12" fill="#475569">EXPLAIN plan analyzer</text>
+    <rect x="420" y="280" width="260" height="62" rx="6" fill="#ffffff" stroke="#86efac"/><text x="550" y="299" text-anchor="middle" font-weight="600">optimizers (rule-based)</text><text x="550" y="316" text-anchor="middle" font-size="12" fill="#475569">8 rewrite rules · advisories</text><text x="550" y="332" text-anchor="middle" font-size="12" fill="#475569">index rules · slow-query causes</text>
+    <rect x="420" y="350" width="260" height="62" rx="6" fill="#ffffff" stroke="#86efac"/><text x="550" y="369" text-anchor="middle" font-weight="600">services</text><text x="550" y="386" text-anchor="middle" font-size="12" fill="#475569">run / explain · equivalence · benchmark</text><text x="550" y="402" text-anchor="middle" font-size="12" fill="#475569">simulator · history · dashboard · slow queries</text>
+    <rect x="420" y="420" width="260" height="46" rx="6" fill="#fff7ed" stroke="#fdba74"/><text x="550" y="439" text-anchor="middle" font-weight="600">services/index_ddl.py</text><text x="550" y="456" text-anchor="middle" font-size="12" fill="#9a3412">the ONLY code that can change a structure</text>
+    <rect x="420" y="476" width="260" height="46" rx="6" fill="#ffffff" stroke="#86efac"/><text x="550" y="495" text-anchor="middle" font-weight="600">session store (memory)</text><text x="550" y="512" text-anchor="middle" font-size="12" fill="#475569">token → connection; lost on restart</text>
+  </g>
+  <text x="550" y="548" font-size="12" fill="#334155" text-anchor="middle">Limits: one SELECT, read-only, 10 s timeout,</text>
+  <text x="550" y="564" font-size="12" fill="#334155" text-anchor="middle">1,000-row cap (SQLAlchemy + PyMySQL)</text>
+
+  <!-- Databases -->
+  <rect x="780" y="90" width="290" height="230" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="925" y="118" font-size="16" font-weight="700" fill="#713f12" text-anchor="middle">3. Target database (MySQL 8)</text>
+  <text x="925" y="140" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="600">querylens_demo (the data you analyze)</text>
+  <text x="925" y="162" font-size="12" fill="#334155" text-anchor="middle">account typed in the UI: querylens_dev</text>
+  <text x="925" y="178" font-size="12" fill="#334155" text-anchor="middle">rights: SELECT and INDEX only</text>
+  <text x="925" y="204" font-size="12" fill="#0f172a" text-anchor="middle">Normal use: SELECT / EXPLAIN /</text>
+  <text x="925" y="220" font-size="12" fill="#0f172a" text-anchor="middle">EXPLAIN ANALYZE in a READ ONLY transaction</text>
+  <text x="925" y="246" font-size="12" fill="#9a3412" text-anchor="middle">Only the Index Simulator, after your</text>
+  <text x="925" y="262" font-size="12" fill="#9a3412" text-anchor="middle">confirmation: CREATE INDEX / DROP INDEX</text>
+  <text x="925" y="288" font-size="12" fill="#334155" text-anchor="middle">Tables: departments, employees, students,</text>
+  <text x="925" y="304" font-size="12" fill="#334155" text-anchor="middle">customers, products, orders</text>
+
+  <rect x="780" y="360" width="290" height="230" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="925" y="388" font-size="16" font-weight="700" fill="#581c87" text-anchor="middle">4. Metadata database (MySQL 8)</text>
+  <text x="925" y="410" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="600">querylens_meta (QueryLens' own notes)</text>
+  <text x="925" y="432" font-size="12" fill="#334155" text-anchor="middle">account in backend/.env: querylens_app</text>
+  <text x="925" y="448" font-size="12" fill="#334155" text-anchor="middle">rights: querylens_meta only</text>
+  <text x="925" y="474" font-size="12" fill="#0f172a" text-anchor="middle">query_history · optimization_history</text>
+  <text x="925" y="490" font-size="12" fill="#0f172a" text-anchor="middle">performance_metrics · app_settings</text>
+  <text x="925" y="506" font-size="12" fill="#0f172a" text-anchor="middle">database_connections (no password)</text>
+  <text x="925" y="532" font-size="12" fill="#334155" text-anchor="middle">Feeds Query History, Slow Queries,</text>
+  <text x="925" y="548" font-size="12" fill="#334155" text-anchor="middle">Dashboard and benchmark results.</text>
+  <text x="925" y="570" font-size="12" fill="#334155" text-anchor="middle">Cannot read querylens_demo.</text>
+
+  <!-- arrows -->
+  <path d="M320 340 L400 340" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="360" y="328" font-size="11" fill="#475569" text-anchor="middle">HTTP/JSON</text>
+  <text x="360" y="358" font-size="11" fill="#475569" text-anchor="middle">/api proxy</text>
+  <path d="M700 205 L780 205" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="740" y="193" font-size="11" fill="#475569" text-anchor="middle">SQL</text>
+  <path d="M700 480 L780 480" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="740" y="468" font-size="11" fill="#475569" text-anchor="middle">SQL</text>
+  <path d="M700 443 L740 443 L740 270 L780 270" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#g)"/>
+  <text x="716" y="432" font-size="11" fill="#b45309">DDL (simulator only)</text>
+
+  <!-- legend -->
+  <rect x="30" y="610" width="1040" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="46" y="634" font-size="13" font-weight="700" fill="#0f172a">Reading the picture</text>
+  <text x="46" y="654" font-size="12" fill="#334155">Solid arrows: read-only work. Dashed orange arrow: the single path that can change a database structure (CREATE INDEX / DROP INDEX), used only by the</text>
+  <text x="46" y="672" font-size="12" fill="#334155">Index Impact Simulator after you approve an index and confirm the exact statement. The two databases use two different MySQL accounts.</text>
+</svg>
